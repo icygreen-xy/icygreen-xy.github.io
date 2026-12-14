@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jane Doe | Incoming Ph.D. Student</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        /* ===== 顶部雪山横条 ===== */
+        .snow-banner {
+            position: relative;
+            height: 320px;                    /* 加高，露出更多山体 */
+            overflow: hidden;
+            background-image: url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=2000&auto=format&fit=crop');
+            background-size: 100%;            /* 不放大，原比例 */
+            background-position: center 45%;  /* 山体主体居中偏下 */
+            background-repeat: no-repeat;
+            background-color: #1a2a3a;
+        }
+        .snow-banner::after {
+            content: "";
+            position: absolute;
+            left: -5%;
+            bottom: -42px;
+            width: 110%;
+            height: 70px;
+            background: #fff;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+        .snow-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, transparent 30%, rgba(255,255,255,0.05) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            gap: 50px;
+        }
+
+        /* 左侧边栏 */
+        .sidebar {
+            flex: 0 0 260px;
+            text-align: center;
+        }
+        .sidebar img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            background-color: #e0e0e0;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .sidebar h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .sidebar .title {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .sidebar .affiliation {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .sidebar .links {
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .sidebar .links a {
+            display: block;
+            color: #2a6496;
+            text-decoration: none;
+            margin-bottom: 8px;
+            padding: 4px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .sidebar .links a:hover { color: #1a3f5c; }
+
+        /* 邮箱可点击复制 */
+        .copy-email { cursor: pointer; }
+
+        /* 右侧主内容 */
+        .main-content { flex: 1; }
+        .main-content h2 {
+            font-size: 1.3rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eaeaea;
+            font-weight: 600;
+        }
+        .main-content h2:first-of-type { margin-top: 0; }
+        .main-content p { margin-bottom: 15px; font-size: 1rem; }
+        .main-content ul { list-style: none; padding-left: 0; }
+        .main-content ul li { margin-bottom: 12px; font-size: 0.95rem; }
+
+        .pub-item { margin-bottom: 18px; }
+        .pub-title { font-weight: 600; }
+        .pub-authors { font-size: 0.9rem; color: #555; }
+        .pub-venue { font-style: italic; font-size: 0.9rem; color: #777; }
+        .pub-links a {
+            font-size: 0.85rem;
+            color: #2a6496;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+        .pub-links a:hover { text-decoration: underline; }
+
+        .teaching-item { margin-bottom: 10px; }
+        .teaching-item .course { font-weight: 600; }
+        .teaching-item .meta { font-size: 0.9rem; color: #777; }
+
+        @media (max-width: 768px) {
+            .snow-banner {
+                height: 220px;
+                background-size: 120%;
+                background-position: center 45%;
+            }
+            .container {
+                flex-direction: column;
+                align-items: center;
+                padding: 20px;
+                gap: 30px;
+            }
+            .sidebar { flex: auto; width: 100%; }
+            .main-content { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="snow-banner"></div>
+
+<div class="container">
+    <aside class="sidebar">
+        <img src="https://placehold.co/180x180?text=Photo" alt="Profile Photo" loading="lazy">
+
+        <h1>Jane Doe</h1>
+        <div class="title">Incoming Ph.D. Student</div>
+        <div class="affiliation">Department of Computer Science<br>University of Example</div>
+
+        <div class="links">
+            <!-- 邮箱：点击直接复制，不弹邮件 -->
+            <a href="#" class="copy-email" data-email="jane.doe@example.edu" title="点击复制邮箱">📧 jane.doe@example.edu</a>
+
+            <a href="cv.pdf" target="_blank" rel="noopener">📄 Curriculum Vitae (PDF)</a>
+            <a href="https://scholar.google.com/citations?user=你的ID" target="_blank" rel="noopener">🎓 Google Scholar</a>
+            <a href="https://github.com/janedoe" target="_blank" rel="noopener">💻 GitHub</a>
+            <a href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener">🔗 ORCID</a>
+            <a href="https://x.com/janedoe" target="_blank" rel="noopener">🐦 Twitter / X</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <h2>About</h2>
+        <p>I am an incoming Ph.D. student in the Department of Computer Science at the University of Example, starting in Fall 2026. I will be advised by Prof. Someone. Previously, I received my B.S. in Computer Science from Another University.</p>
+        <p>My research interests lie at the intersection of machine learning and systems, with a focus on making large-scale AI models more efficient and accessible. As I begin my doctoral studies, I am particularly excited to explore model compression, distributed training, and the practical deployment of deep learning systems.</p>
+
+        <h2>Research Interests</h2>
+        <ul>
+            <li>Efficient Machine Learning & Model Compression</li>
+            <li>Distributed Systems for Deep Learning</li>
+            <li>Edge AI and On-Device Inference</li>
+            <li>Benchmarking and Evaluation of AI Systems</li>
+        </ul>
+
+        <h2>Selected Publications</h2>
+
+        <div class="pub-item">
+            <div class="pub-title">Efficient Transformer Inference via Structured Sparsity</div>
+            <div class="pub-authors">Jane Doe, John Smith, Alice Johnson</div>
+            <div class="pub-venue">In Proceedings of the International Conference on Machine Learning (ICML), 2025</div>
+            <div class="pub-links">
+                <a href="#" target="_blank" rel="noopener">[PDF]</a>
+                <a href="#" target="_blank" rel="noopener">[Code]</a>
+                <a href="#" target="_blank" rel="noopener">[BibTeX]</a>
+            </div>
+        </div>
+
+        <div class="pub-item">
+            <div class="pub-title">Scaling Distributed Training with Adaptive Gradient Compression</div>
+            <div class="pub-authors">John Smith, Jane Doe</div>
+            <div class="pub-venue">In Advances in Neural Information Processing Systems (NeurIPS), 2024</div>
+            <div class="pub-links">
+                <a href="#" target="_blank" rel="noopener">[PDF]</a>
+                <a href="#" target="_blank" rel="noopener">[BibTeX]</a>
+            </div>
+        </div>
+
+        <div class="pub-item">
+            <div class="pub-title">A Benchmark for Edge AI Deployment under Resource Constraints</div>
+            <div class="pub-authors">Alice Johnson, Jane Doe, Bob Lee</div>
+            <div class="pub-venue">In Proceedings of the ACM Conference on Embedded Networked Sensor Systems (SenSys), 2023</div>
+            <div class="pub-links">
+                <a href="#" target="_blank" rel="noopener">[PDF]</a>
+                <a href="#" target="_blank" rel="noopener">[Code & Data]</a>
+            </div>
+        </div>
+
+        <p style="font-size: 0.9rem; color: #777;">Full list available in my <a href="cv.pdf" target="_blank" rel="noopener" style="color:#2a6496;">CV</a> or on <a href="https://scholar.google.com/citations?user=你的ID" target="_blank" rel="noopener" style="color:#2a6496;">Google Scholar</a>.</p>
+
+        <h2>Teaching</h2>
+        <div class="teaching-item">
+            <div class="course">CS 682: Machine Learning Systems</div>
+            <div class="meta">Spring 2026, University of Example · <a href="#" style="color:#2a6496; font-size:0.85rem;">Syllabus</a></div>
+        </div>
+        <div class="teaching-item">
+            <div class="course">CS 480: Introduction to Artificial Intelligence</div>
+            <div class="meta">Fall 2025, University of Example</div>
+        </div>
+    </main>
+</div>
+
+<!-- 邮箱一键复制脚本：点击直接复制，不弹邮件 -->
+<script>
+document.querySelectorAll('.copy-email').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+        e.preventDefault();
+        const email = a.dataset.email;
+        const original = a.textContent;
+
+        function done() {
+            a.textContent = '✅ 已复制邮箱';
+            setTimeout(function () { a.textContent = original; }, 1500);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(done).catch(function () {
+                fallback(email, done);
+            });
+        } else {
+            fallback(email, done);
+        }
+    });
+});
+
+function fallback(text, done) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+        document.execCommand('copy');
+        done();
+    } catch (err) {
+        window.prompt('复制下面的邮箱地址：', text);
+    }
+    document.body.removeChild(ta);
+}
+</script>
+
+</body>
+</html>
